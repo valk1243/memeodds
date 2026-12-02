@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEMEODDS · Kalshi for memecoins</title>
+<meta name="description" content="Yes/no markets on Solana memecoins, Bitcoin, Ethereum and other top coins. Go long or short. Questions fit the coin's size, odds open from real data, and every market settles from the chain on its own.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js" defer></script>
+</head><body>
+<header class="top">
+  <a class="brand" href="/" data-link><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,255,255,.35)"/><path d="M8 21 A8 8 0 0 1 24 21" stroke="rgba(229,154,140,.45)" stroke-width="2.4" stroke-linecap="round"/><path d="M8 21 A8 8 0 0 1 19.5 14.1" stroke="#8fd6a8" stroke-width="2.4" stroke-linecap="round"/><path d="M16 21 L20.5 13.5" stroke="#e6c27a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="21" r="1.8" fill="#e6c27a"/></svg>MEMEODDS</a>
+  <nav class="nav"><a href="/" data-link>Markets</a><a href="/perps" data-link>Perps</a><a href="/portfolio" data-link>Portfolio</a><a href="/leaders" data-link>Leaderboard</a><a href="/how" data-link>How it works</a></nav>
+  <form class="search" id="searchF"><input id="searchI" placeholder="Search BTC, ETH, SOL or paste a memecoin CA" autocomplete="off" spellcheck="false"></form>
+  <span id="net" class="badge"></span>
+  <button class="btn sm" id="faucetB" hidden>Get test USDC</button>
+  <button class="btn sm pri" id="wallet">Connect wallet</button>
+</header>
+<div class="tape" id="tape"></div>
+<main id="view"></main>
+<footer><p>MEMEODDS runs on Solana devnet with test USDC while in beta. Markets are read from mainnet memecoin data. Nothing here is investment advice, and memecoins can go to zero.</p></footer>
+<div id="toast"></div>
+<script src="/app.js" type="module"></script>
+</body></html>
