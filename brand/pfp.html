@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#050505}
+body{display:flex;gap:40px;padding:40px;font-family:"JetBrains Mono"}
+.opt{display:flex;flex-direction:column;align-items:center;gap:14px;color:#8d8b86;font-size:14px;letter-spacing:.2em}
+.p{width:var(--s,400px);height:var(--s,400px);position:relative;overflow:hidden;border-radius:var(--rad,50%)}
+.p svg{position:absolute;inset:0;width:100%;height:100%}
+body.one{padding:0;gap:0}
+body.one .opt span{display:none}
+body.one .p{--rad:0}
+</style></head>
+<body>
+<!-- A: the gauge -->
+<div class="opt" data-k="a"><div class="p"><svg viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="ga" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1d1a14"/><stop offset=".55" stop-color="#0d0c0b"/><stop offset="1" stop-color="#060606"/></radialGradient>
+    <radialGradient id="gl" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#8fd6a8" stop-opacity=".16"/><stop offset="1" stop-color="#8fd6a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3d9a0"/><stop offset="1" stop-color="#c79a4e"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#ga)"/>
+  <ellipse cx="200" cy="250" rx="170" ry="120" fill="url(#gl)"/>
+  <path d="M85 255 A115 115 0 0 1 315 255" fill="none" stroke="#e59a8c" stroke-opacity=".38" stroke-width="22" stroke-linecap="round"/>
+  <path d="M85 255 A115 115 0 0 1 255.5 154.3" fill="none" stroke="#8fd6a8" stroke-width="22" stroke-linecap="round"/>
+  <g stroke="#ecebe8" stroke-opacity=".22" stroke-width="2">
+    <line x1="200" y1="112" x2="200" y2="124"/><line x1="99" y1="154" x2="107" y2="162"/><line x1="301" y1="154" x2="293" y2="162"/>
+  </g>
+  <line x1="200" y1="255" x2="248.5" y2="167.5" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="200" cy="255" r="17" fill="url(#gold)"/>
+  <circle cx="200" cy="255" r="6" fill="#0d0c0b"/>
+</svg></div><span>A · GAUGE</span></div>
+
+<!-- B: the odds coin -->
+<div class="opt" data-k="b"><div class="p"><svg viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="gb" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#17161a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f6e2b0"/><stop offset=".5" stop-color="#d4a65a"/><stop offset="1" stop-color="#8a6630"/></linearGradient>
+    <linearGradient id="face" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c1a16"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
+    <clipPath id="cc"><circle cx="200" cy="200" r="118"/></clipPath>
+  </defs>
+  <rect width="400" height="400" fill="url(#gb)"/>
+  <circle cx="200" cy="200" r="134" fill="none" stroke="url(#rim)" stroke-width="14"/>
+  <circle cx="200" cy="200" r="118" fill="url(#face)"/>
+  <g clip-path="url(#cc)">
+    <rect x="82" y="82" width="142" height="236" fill="#8fd6a8" fill-opacity=".9"/>
+    <rect x="224" y="82" width="94" height="236" fill="#e59a8c" fill-opacity=".85"/>
+    <rect x="221" y="82" width="6" height="236" fill="#0c0b0a"/>
+  </g>
+  <text x="152" y="222" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="70" fill="#0c0b0a">62</text>
+  <text x="272" y="216" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="40" fill="#0c0b0a">38</text>
+</svg></div><span>B · ODDS COIN</span></div>
+
+<!-- C: serif monogram -->
+<div class="opt" data-k="c"><div class="p"><svg viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="gc" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#211c13"/><stop offset=".6" stop-color="#0b0a09"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <linearGradient id="gold2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6e2b0"/><stop offset="1" stop-color="#c99a4f"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#gc)"/>
+  <text x="200" y="262" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="250" fill="url(#gold2)">mo</text>
+  <rect x="110" y="296" width="112" height="9" rx="4.5" fill="#8fd6a8"/>
+  <rect x="228" y="296" width="62" height="9" rx="4.5" fill="#e59a8c" fill-opacity=".8"/>
+</svg></div><span>C · MONOGRAM</span></div>
+<script>
+// pfp.html#a renders only option A at 1000x1000 for export
+const k = location.hash.slice(1);
+if (k) { document.body.classList.add('one'); document.querySelectorAll('.opt').forEach((o) => { if (o.dataset.k !== k) o.remove(); else o.querySelector('.p').style.setProperty('--s', '1000px'); }); }
+</script>
+</body></html>
